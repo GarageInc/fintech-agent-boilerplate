@@ -30,6 +30,7 @@ globs = {
   'safe-tests': '**/*.{test,spec}.{ts,tsx,js,jsx}',
   'safe-shipping': '**/.github/**/*',
   'commits-prs': '**/*',
+  'rust': '**/*.{rs,toml}',
 }
 descs = {
   'money-math': 'Decimal/money arithmetic rules for financial apps',
@@ -44,6 +45,7 @@ descs = {
   'safe-tests': 'Honest tests without secrets or greenwash',
   'safe-shipping': 'No unchecked PRs; branch and CI discipline',
   'commits-prs': 'Conventional Commits and PR size/description policy',
+  'rust': 'Rust fintech conventions, unsafe, cargo checks',
 }
 rules = root / '.claude' / 'rules'
 out = root / '.cursor' / 'rules'

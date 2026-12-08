@@ -11,6 +11,7 @@ Canonical copy: `.claude/skills/`. Mirrors: `.cursor/skills/`, `.agents/skills/`
 | `testing` | TDD, failing test, regression, fixtures |
 | `implement` | implement, build, ship, fix |
 | `commit` | commit, commit message, conventional commit |
+| `rust` | Rust, cargo, clippy, unsafe, Solana/Anchor Rust |
 | `ship-check` | merge-ready, ship-check, pre-merge, DoD |
 | `unsafe-code-scan` | malware scan, unsafe code, supply chain |
 | `safe-pr` | safe PR, guarded merge, open PR after checks |

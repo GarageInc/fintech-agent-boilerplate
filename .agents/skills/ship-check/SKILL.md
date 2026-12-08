@@ -12,11 +12,12 @@ Run before claiming a change is merge-ready.
 1. Restate success criteria from the task.
 2. Run project checks that exist (typecheck, test, build, lint if the project requires it).
 3. Run `./scripts/secret-scan.sh` and `./scripts/unsafe-pattern-scan.sh`.
-4. Diff review against invariants in `AGENTS.md` (money, retries, keys, WS, ledger, PII, safe-code, safe-tests).
-5. Confirm tests are honest (not mock-only / secret fixtures / skipped money paths).
-6. Confirm owning `README.md` / `docs/` updated if behavior changed; backlog updated if unfinished.
-7. Confirm PR/commit message would explain why, not only what.
-8. If opening a PR next, continue with `safe-pr` (do not push unchecked).
+4. If `Cargo.toml` exists, run `./scripts/rust-check.sh` (or project cargo fmt/clippy/test).
+5. Diff review against invariants in `AGENTS.md` (money, retries, keys, WS, ledger, PII, safe-code, safe-tests, rust).
+6. Confirm tests are honest (not mock-only / secret fixtures / skipped money paths).
+7. Confirm owning `README.md` / `docs/` updated if behavior changed; backlog updated if unfinished.
+8. Confirm PR/commit message would explain why, not only what.
+9. If opening a PR next, continue with `safe-pr` (do not push unchecked).
 
 ## Output
 
@@ -24,7 +25,7 @@ Run before claiming a change is merge-ready.
 ## Ship-check
 - Criteria:
 - Commands run:
-- secret-scan / unsafe-pattern-scan:
+- secret-scan / unsafe-pattern-scan / rust-check:
 - Invariants:
 - Tests honesty:
 - Docs:

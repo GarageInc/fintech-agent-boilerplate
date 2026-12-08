@@ -1,6 +1,8 @@
 ---
 paths:
   - "**/*.{test,spec}.{ts,tsx,js,jsx}"
+  - "**/*_test.rs"
+  - "**/tests/**/*.rs"
   - "**/__tests__/**"
   - "**/test/**"
   - "**/fixtures/**"
@@ -20,6 +22,8 @@ Bad tests are a merge hazard: they greenwash malware, skip money paths, or embed
 - Skipping authz checks with `it.skip` / `xit` for money or signing paths without a backlog issue
 - Hitting real mainnet / production custodial APIs from CI
 - Snapshots of entire modules that hide money/rounding bugs inside noise
+- Rust tests that `danger_accept_invalid_certs(true)` and leak that client into non-test code
+- Committing `#[ignore]` on money/signing tests without a backlog issue
 
 ## Required for fintech logic
 

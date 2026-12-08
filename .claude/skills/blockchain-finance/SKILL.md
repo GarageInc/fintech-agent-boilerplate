@@ -39,4 +39,4 @@ description: Domain patterns for web3, DeFi, trading UIs, wallets, and financial
 
 ## When implementing
 
-Read `money-math`, `orders-funds`, `security-wallets`, `realtime`. Prefer `implement` for the coding loop and `security-review` before merge on signing paths.
+Read `money-math`, `orders-funds`, `security-wallets`, `realtime`. Prefer `implement` for the coding loop and `security-review` before merge on signing paths. For Rust crates (on-chain programs, indexers, settlement), also use the `rust` skill and `.claude/rules/rust.md`.

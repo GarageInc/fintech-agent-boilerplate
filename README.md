@@ -27,7 +27,8 @@ Open in Cursor or Claude Code — `AGENTS.md` + `CLAUDE.md` load automatically. 
 | `.claude/rules/` + `.cursor/rules/` | Path-scoped: money, wallets, orders, realtime, ledger, observability, testing, stack |
 | `.claude/skills/` (+ mirrored) | roast, research, test, implement, ship-check, pr-review, multi-agent, security, web3, design |
 | `.claude/hooks/` | Block secret writes + dangerous Bash (pipe-to-shell, force-push, push to main) |
-| `.github/workflows/pr-gates.yml` | CI: secret-scan + unsafe-pattern-scan |
+| `.github/workflows/pr-gates.yml` | CI: secret-scan + unsafe-pattern-scan + rust-check (skips if no Cargo.toml) |
+| `templates/rust-skeleton/` | Suggested Rust workspace layout |
 | `.github/CODEOWNERS` + PR template | Human review for control plane; checklist PRs |
 | `.githooks/pre-push` | Optional local pre-push gate |
 | `docs/backlog.md` | Unfinished work only |
@@ -43,6 +44,7 @@ Open in Cursor or Claude Code — `AGENTS.md` + `CLAUDE.md` load automatically. 
 | `testing` | Test-first / fixtures |
 | `implement` | Build / fix with DoD |
 | `commit` | Atomic Conventional Commits (no AI footers) |
+| `rust` | Rust crates: money types, unsafe, cargo fmt/clippy/test |
 | `ship-check` | Pre-merge “are we done?” |
 | `unsafe-code-scan` | Malware / unsafe patterns / supply chain |
 | `safe-pr` | Scans + review before opening a PR |
@@ -68,14 +70,17 @@ Conventional Commits, one concern per PR (~200–400 lines), Why/What/Verificati
 
 - No private keys, mnemonics, or production credentials in this repo.
 - Hooks block secret file writes and dangerous Bash (remote pipe-to-shell, `--no-verify`, force-push, direct push to `main`).
-- CI `pr-gates`: `secret-scan` + `unsafe-pattern-scan`.
+- CI `pr-gates`: `secret-scan` + `unsafe-pattern-scan` + conditional `rust-check`.
 - Agents open PRs via `safe-pr` after `ship-check` + `unsafe-code-scan` + `pr-review`.
 - Enable GitHub branch protection (see `docs/safe-shipping.md`) — rules alone cannot stop a human merge bypass.
 - Community skills keep their licenses.
 
 ## Stack suggestions (not locked)
 
-Ask before adding deps. Common fit: TypeScript strict, Next/Vite, TanStack Query, Zod at boundaries, decimal/fixed-point money, viem/Solana behind adapters, one WS per venue, Vitest/Playwright.
+Ask before adding deps. Common fit:
+
+- **Web:** TypeScript strict, Next/Vite, TanStack Query, Zod, decimal money, viem/Solana behind adapters, Vitest/Playwright
+- **Rust:** stable toolchain + clippy/rustfmt, `rust_decimal` / fixed-point, adapters for chain SDKs, `./scripts/rust-check.sh`
 
 ## Design notes
 

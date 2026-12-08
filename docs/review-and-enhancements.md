@@ -35,6 +35,13 @@ Snapshot of the hardening pass for continuous agent development.
 - Skill: `commit`; `safe-pr` / `pr-review` updated for size + Why/What/Verification
 - Docs: `docs/commits-and-prs.md`; richer PR template
 
+## Rust support (added)
+
+- Rule: `rust.md` — money types, unsafe discipline, clippy/fmt/test, build.rs safety
+- Skill: `rust`; scanners cover Rust TLS/shell/transmute/`allow(unsafe_code)`/http git deps
+- `scripts/rust-check.sh` + CI job (skips cleanly without Cargo.toml)
+- Template: `templates/rust-skeleton/`
+
 ## Suggested next upgrades (optional)
 
 - Add project `Stop` prompt-hook once you have real `bun run check` (require green before stop).

@@ -36,14 +36,24 @@ bun install                 # or npm / pnpm
 bun run typecheck           # tsc --noEmit
 bun test                    # unit tests
 bun run build               # production build
-./scripts/secret-scan.sh    # before public push / release
+
+# Rust (when Cargo.toml exists)
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-features
+./scripts/rust-check.sh     # fmt + clippy + test (no-ops if no Cargo.toml)
+
+./scripts/secret-scan.sh
+./scripts/unsafe-pattern-scan.sh
 ```
 
 Agents: prefer the project’s documented scripts over inventing new ones.
 
 ### Layout (suggested)
 
-See `templates/app-skeleton/` and `.claude/rules/web-stack.md`. Vendor SDKs stay behind adapters.
+- Web/TS: `templates/app-skeleton/` and `.claude/rules/web-stack.md`
+- Rust: `templates/rust-skeleton/` and `.claude/rules/rust.md`
+- Vendor SDKs stay behind adapters in both stacks.
 
 ---
 
@@ -51,7 +61,7 @@ See `templates/app-skeleton/` and `.claude/rules/web-stack.md`. Vendor SDKs stay
 
 These are non-negotiable unless the user explicitly overrides after you push back:
 
-1. **No float money** — prices, sizes, balances, fees, PnL use decimals / fixed-point / integer minor units. Details: `.claude/rules/money-math.md`.
+1. **No float money** — prices, sizes, balances, fees, PnL use decimals / fixed-point / integer minor units (no JS `number` floats, no Rust `f64`). Details: `.claude/rules/money-math.md`, `.claude/rules/rust.md`.
 2. **No blind money retries** — after timeout, reconcile by client id / tx hash before sending again. Details: `.claude/rules/orders-funds.md`.
 3. **No keys in the client or git** — wallets sign via adapters; secrets stay server-side. Details: `.claude/rules/security-wallets.md`.
 4. **Ticks out of React state** — one WS per venue; hot data in vanilla stores. Details: `.claude/rules/realtime.md`.
@@ -74,6 +84,7 @@ Path-scoped copies also live under `.cursor/rules/` for Cursor. Hooks block secr
 | `testing` | Test-first / fixtures / regressions |
 | `implement` | Build / fix with DoD |
 | `commit` | Write an atomic Conventional Commit |
+| `rust` | Rust crates: money types, unsafe, cargo checks |
 | `ship-check` | Pre-merge / “are we done?” gate |
 | `unsafe-code-scan` | Malware / unsafe-pattern / supply-chain scan |
 | `safe-pr` | Branch + scans + review before opening a PR |
@@ -96,6 +107,7 @@ Catalog: [docs/skills.md](docs/skills.md). Surfaces: `.claude/skills/`, `.cursor
 - [ ] Tests added/updated for logic — especially money, orders, adapters — and are honest (`safe-tests`)
 - [ ] Fintech + safety invariants above not violated
 - [ ] `./scripts/secret-scan.sh` and `./scripts/unsafe-pattern-scan.sh` clean when shipping
+- [ ] `./scripts/rust-check.sh` clean when `Cargo.toml` exists
 - [ ] Owning `README.md` / `docs/` updated if behavior changed
 - [ ] Unfinished work in backlog; no secrets introduced
 - [ ] Diff limited to the task; report: changes, verification, docs, blockers

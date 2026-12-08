@@ -31,6 +31,7 @@ check_regex() {
     -not -path './.bun/*' \
     -not -path './dist/*' \
     -not -path './.next/*' \
+    -not -path './target/*' \
     -not -name 'secret-scan.sh' \
     -print0 \
     | xargs -0 grep -InE --binary-files=without-match -e "$pat" 2>/dev/null \

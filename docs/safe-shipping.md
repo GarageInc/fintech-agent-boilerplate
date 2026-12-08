@@ -7,7 +7,7 @@ Rules/skills/hooks reduce risk; **branch protection** stops merges.
 1. Settings → Branches → protect `main` (and `master` if used):
    - Require a pull request before merging
    - Require approvals (at least 1)
-   - Require status checks: `secret-scan`, `unsafe-pattern-scan`
+   - Require status checks: `secret-scan`, `unsafe-pattern-scan` (add `rust-check` when you have crates)
    - Require conversation resolution
    - Do not allow bypassing for admins in production orgs if policy allows
 2. Keep `CODEOWNERS` reviewers current for `.claude/`, hooks, workflows.

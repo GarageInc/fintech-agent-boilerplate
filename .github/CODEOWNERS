@@ -12,4 +12,5 @@
 scripts/secret-scan.sh @GarageInc
 scripts/unsafe-pattern-scan.sh @GarageInc
 scripts/pre-push-check.sh @GarageInc
+scripts/rust-check.sh @GarageInc
 .githooks/ @GarageInc

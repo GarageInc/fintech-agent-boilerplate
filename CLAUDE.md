@@ -66,7 +66,8 @@ Long-form design: `docs/engineering-guidelines.md` — read when designing non-t
 
 ## Don’ts
 
-- Don’t use JS/TS `number` for money arithmetic.
+- Don’t use JS/TS `number` or Rust `f32`/`f64` for money arithmetic.
+- Don’t add undocumented Rust `unsafe` / disable TLS / shell `Command` with user strings.
 - Don’t put hot WebSocket ticks in React `useState` / Context.
 - Don’t open a duplicate WebSocket to the same venue.
 - Don’t deep-import across feature boundaries — use public `index` APIs.

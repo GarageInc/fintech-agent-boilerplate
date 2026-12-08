@@ -13,6 +13,11 @@ out/
 coverage/
 *.tsbuildinfo
 
+# Rust
+target/
+**/*.rs.bk
+Cargo.toml.orig
+
 # Env & secrets — never commit
 .env
 .env.*

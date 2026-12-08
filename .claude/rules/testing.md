@@ -1,6 +1,8 @@
 ---
 paths:
   - "**/*.{test,spec}.{ts,tsx,js,jsx}"
+  - "**/*_test.rs"
+  - "**/tests/**/*.rs"
   - "**/__tests__/**"
   - "**/test/**"
   - "**/fixtures/**"

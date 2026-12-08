@@ -15,6 +15,7 @@
 - [ ] Project checks run (typecheck / test / build as applicable)
 - [ ] `./scripts/secret-scan.sh`
 - [ ] `./scripts/unsafe-pattern-scan.sh`
+- [ ] `./scripts/rust-check.sh` (or N/A — no Cargo.toml)
 - [ ] `ship-check` / `pr-review` / `unsafe-code-scan` (note findings)
 
 Commands / evidence:
