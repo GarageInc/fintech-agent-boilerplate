@@ -18,16 +18,16 @@ from pathlib import Path
 import os, re
 root = Path(os.environ['ROOT'])
 globs = {
-  'money-math': '**/*{decimal,money,price,balance,order,trade,pnl,fee,amount}*',
+  'money-math': '**/*.{ts,tsx,js,jsx,rs}',
   'security-wallets': '**/*{auth,wallet,sign,key,secret,session,api}*',
   'orders-funds': '**/*{order,trade,swap,transfer,deposit,withdraw,position,exchange}*',
   'realtime': '**/*{ws,socket,stream,realtime,ticker,orderbook,market}*',
-  'testing': '**/*.{test,spec}.{ts,tsx,js,jsx}',
+  'testing': '**/*.{test,spec}.{ts,tsx,js,jsx},**/tests/**/*.rs,**/*_test.rs',
   'web-stack': '**/*.{ts,tsx,js,jsx}',
   'ledger-audit': '**/*{ledger,account,balance,journal,settlement,payment,transfer}*',
   'observability': '**/*{telemetry,analytics,sentry,logger,log,tracking}*',
-  'safe-code': '**/*.{ts,tsx,js,jsx,mjs,cjs,py,sh,yml,yaml}',
-  'safe-tests': '**/*.{test,spec}.{ts,tsx,js,jsx}',
+  'safe-code': '**/*.{ts,tsx,js,jsx,mjs,cjs,py,rs,sh,yml,yaml}',
+  'safe-tests': '**/*.{test,spec}.{ts,tsx,js,jsx},**/tests/**/*.rs,**/*_test.rs',
   'safe-shipping': '**/.github/**/*',
   'commits-prs': '**/*',
   'rust': '**/*.{rs,toml}',

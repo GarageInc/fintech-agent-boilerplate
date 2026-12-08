@@ -1,6 +1,6 @@
 ---
 description: Test-first and fintech fixture standards
-globs: **/*.{test,spec}.{ts,tsx,js,jsx}
+globs: **/*.{test,spec}.{ts,tsx,js,jsx},**/tests/**/*.rs,**/*_test.rs
 alwaysApply: false
 ---
 

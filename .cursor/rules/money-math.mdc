@@ -1,6 +1,6 @@
 ---
 description: Decimal/money arithmetic rules for financial apps
-globs: **/*{decimal,money,price,balance,order,trade,pnl,fee,amount}*
+globs: **/*.{ts,tsx,js,jsx,rs}
 alwaysApply: false
 ---
 

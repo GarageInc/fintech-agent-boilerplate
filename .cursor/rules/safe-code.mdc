@@ -1,6 +1,6 @@
 ---
 description: Anti-malware and supply-chain safe coding rules
-globs: **/*.{ts,tsx,js,jsx,mjs,cjs,py,sh,yml,yaml}
+globs: **/*.{ts,tsx,js,jsx,mjs,cjs,py,rs,sh,yml,yaml}
 alwaysApply: false
 ---
 
