@@ -22,7 +22,9 @@ description: Review a pull request or local diff for correctness, fintech safety
 
 ## Checklist
 
-- [ ] Success criteria clear and met
+- [ ] Success criteria clear and met; PR Why/What/Verification filled
+- [ ] One concern; size justified if >~400 meaningful lines
+- [ ] Commits atomic / Conventional; no AI footers unless requested
 - [ ] No float money / blind retries / secrets in diff
 - [ ] No malicious patterns (pipe-to-shell, obfuscation, exfil, shady postinstall)
 - [ ] Tests for logic; fixtures sanitized; no mock-only greenwash

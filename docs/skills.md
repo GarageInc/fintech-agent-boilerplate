@@ -10,6 +10,7 @@ Canonical copy: `.claude/skills/`. Mirrors: `.cursor/skills/`, `.agents/skills/`
 | `research` | research, compare, survey, deep-dive |
 | `testing` | TDD, failing test, regression, fixtures |
 | `implement` | implement, build, ship, fix |
+| `commit` | commit, commit message, conventional commit |
 | `ship-check` | merge-ready, ship-check, pre-merge, DoD |
 | `unsafe-code-scan` | malware scan, unsafe code, supply chain |
 | `safe-pr` | safe PR, guarded merge, open PR after checks |

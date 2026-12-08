@@ -29,6 +29,7 @@ globs = {
   'safe-code': '**/*.{ts,tsx,js,jsx,mjs,cjs,py,sh,yml,yaml}',
   'safe-tests': '**/*.{test,spec}.{ts,tsx,js,jsx}',
   'safe-shipping': '**/.github/**/*',
+  'commits-prs': '**/*',
 }
 descs = {
   'money-math': 'Decimal/money arithmetic rules for financial apps',
@@ -42,6 +43,7 @@ descs = {
   'safe-code': 'Anti-malware and supply-chain safe coding rules',
   'safe-tests': 'Honest tests without secrets or greenwash',
   'safe-shipping': 'No unchecked PRs; branch and CI discipline',
+  'commits-prs': 'Conventional Commits and PR size/description policy',
 }
 rules = root / '.claude' / 'rules'
 out = root / '.cursor' / 'rules'

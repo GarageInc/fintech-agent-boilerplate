@@ -73,6 +73,7 @@ Path-scoped copies also live under `.cursor/rules/` for Cursor. Hooks block secr
 | `research` | Multi-source investigation |
 | `testing` | Test-first / fixtures / regressions |
 | `implement` | Build / fix with DoD |
+| `commit` | Write an atomic Conventional Commit |
 | `ship-check` | Pre-merge / “are we done?” gate |
 | `unsafe-code-scan` | Malware / unsafe-pattern / supply-chain scan |
 | `safe-pr` | Branch + scans + review before opening a PR |
@@ -103,8 +104,11 @@ Catalog: [docs/skills.md](docs/skills.md). Surfaces: `.claude/skills/`, `.cursor
 
 ## Git & PRs
 
-- Conventional commits when the project uses them (`feat:`, `fix:`, `docs:`).
-- One concern per PR. No drive-by refactors.
-- **Use `safe-pr`** to open/update PRs. Do not push unchecked commits to shared branches.
-- PR body: what, why, how verified, risk, docs (see `.github/pull_request_template.md`).
-- Enable branch protection + required checks (`pr-gates`) as in `docs/safe-shipping.md`.
+Full policy: `.claude/rules/commits-prs.md` and [docs/commits-and-prs.md](docs/commits-and-prs.md).
+
+- **Commits:** Conventional Commits (`feat(scope): …`); imperative subject; body = why; one logical change. Use the `commit` skill.
+- **Never** AI `Co-Authored-By`, Claude session links, or “Generated with …” in commits/PRs unless the user asks.
+- **PRs:** one concern; aim ~200 lines, soft max ~400 meaningful lines (or stack/split); tests+docs with behavior.
+- **Use `safe-pr`** to open/update PRs. Description: Why / What / Verification / Risk / Docs (template enforced).
+- Prefer squash-merge for single-concern PRs. No direct push to `main`, no `--no-verify`, no force-push of shared branches.
+- Enable branch protection + required `pr-gates` checks — `docs/safe-shipping.md`.

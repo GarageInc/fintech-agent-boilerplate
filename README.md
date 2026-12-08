@@ -42,6 +42,7 @@ Open in Cursor or Claude Code — `AGENTS.md` + `CLAUDE.md` load automatically. 
 | `research` | Multi-source investigation |
 | `testing` | Test-first / fixtures |
 | `implement` | Build / fix with DoD |
+| `commit` | Atomic Conventional Commits (no AI footers) |
 | `ship-check` | Pre-merge “are we done?” |
 | `unsafe-code-scan` | Malware / unsafe patterns / supply chain |
 | `safe-pr` | Scans + review before opening a PR |
@@ -58,6 +59,10 @@ After editing skills under `.claude/skills/`, run `./scripts/sync-agent-surfaces
 ## Doc discipline (Pit-style)
 
 When behavior changes, update the owning `README.md` and `docs/` **in the same task**. Unfinished work → `docs/backlog.md`. Completed work → commits/PRs — no central progress log.
+
+## Commits & PRs
+
+Conventional Commits, one concern per PR (~200–400 lines), Why/What/Verification/Risk/Docs template, squash-merge for single-concern PRs — see `docs/commits-and-prs.md`. Use skills `commit` and `safe-pr`.
 
 ## Safety
 

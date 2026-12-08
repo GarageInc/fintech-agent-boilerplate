@@ -8,10 +8,11 @@
 4. Fill `.env` from `.env.example` — never commit real values.
 5. Customize Commands + project instructions in `AGENTS.md`.
 6. Keep a real owning `README.md` / `docs/` surface — agents must update them when behavior changes (Pit-style).
-7. Prefer `safe-pr` / `ship-check` / `unsafe-code-scan` before merge; leave unfinished work in `docs/backlog.md`.
-8. Turn on GitHub branch protection + required `pr-gates` checks (`docs/safe-shipping.md`). Optionally `git config core.hooksPath .githooks`.
-9. Replace `@GarageInc` in `.github/CODEOWNERS` with your reviewers.
-10. Delete `templates/` once you’ve copied what you need, or keep it as reference.
+7. Prefer `commit` + `safe-pr` / `ship-check` / `unsafe-code-scan` before merge; leave unfinished work in `docs/backlog.md`.
+8. Read `docs/commits-and-prs.md` — Conventional Commits, PR size, squash policy.
+9. Turn on GitHub branch protection + required `pr-gates` checks (`docs/safe-shipping.md`). Optionally `git config core.hooksPath .githooks`.
+10. Replace `@GarageInc` in `.github/CODEOWNERS` with your reviewers.
+11. Delete `templates/` once you’ve copied what you need, or keep it as reference.
 
 ## Existing app
 

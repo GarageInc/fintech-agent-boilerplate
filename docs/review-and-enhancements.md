@@ -29,6 +29,12 @@ Snapshot of the hardening pass for continuous agent development.
 - CI: `pr-gates.yml`; CODEOWNERS; PR template; optional `.githooks/pre-push`
 - Human must still enable branch protection — see `docs/safe-shipping.md`
 
+## Commits & PRs (added)
+
+- Rule: `commits-prs` — Conventional Commits, atomic commits, PR size, squash guidance, no AI footers (Pit-style)
+- Skill: `commit`; `safe-pr` / `pr-review` updated for size + Why/What/Verification
+- Docs: `docs/commits-and-prs.md`; richer PR template
+
 ## Suggested next upgrades (optional)
 
 - Add project `Stop` prompt-hook once you have real `bun run check` (require green before stop).

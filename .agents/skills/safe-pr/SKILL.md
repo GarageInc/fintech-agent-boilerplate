@@ -10,37 +10,24 @@ Agents must not push unchecked work. Follow this gate before `gh pr create` / pu
 ## Gate (in order)
 
 1. Confirm branch is **not** `main`/`master` (create a feature branch if needed).
-2. Run `ship-check` (project checks + DoD + docs).
-3. Run `unsafe-code-scan` (scripts + diff checklist).
-4. Run `pr-review` on `$(git merge-base main HEAD)...HEAD` (or `master`).
-5. If money/signing/hooks/CI changed → also `security-review`.
-6. Only then: push branch + open/update PR with the template below.
+2. Ensure commits follow `commits-prs` (use `commit` skill; squash noisy WIP).
+3. Check size: ~200–400 meaningful lines / one concern — otherwise stack or split and say why.
+4. Run `ship-check` (project checks + DoD + docs).
+5. Run `unsafe-code-scan` (scripts + diff checklist).
+6. Run `pr-review` on `$(git merge-base main HEAD)...HEAD` (or `master`).
+7. If money/signing/hooks/CI changed → also `security-review`.
+8. Only then: push branch + open/update PR using `.github/pull_request_template.md`.
 
 If any gate is BLOCK / NOT READY / request changes → **stop** and report. Do not push “to discuss” with known Critical/High issues.
 
-## PR body template
+## PR title & body
 
-```markdown
-## Summary
--
-
-## Risk
-- Money/signing: yes/no
-- Secrets/hooks/CI: yes/no
-
-## Verification
-- Commands run:
-- secret-scan:
-- unsafe-pattern-scan:
-- Reviews: pr-review / security-review
-
-## Docs
-- README/docs touched:
-- Backlog items:
-```
+- Title = good Conventional Commit subject (`fix(spot): …`)
+- Fill **Why / What / Verification / Risk / Docs / Size** from the template — no “see commits”
+- No Claude session links or “Generated with …” unless the user asks
 
 ## Never
 
 - `--no-verify`, force-push to shared branches, deleting gate workflows to go green
 - Direct push to `main`/`master`
-- Self-declaring “LGTM” without running the gates
+- Kitchen-sink PRs or self-declaring “LGTM” without running the gates

@@ -56,8 +56,9 @@ Long-form design: `docs/engineering-guidelines.md` — read when designing non-t
 3. Implement in small reviewable steps (`implement` skill). Prefer `multi-agent` for broad exploration.
 4. Run project checks; use `ship-check` + `unsafe-code-scan` before claiming merge-ready.
 5. Update owning `README.md` / `docs/`; backlog unfinished work.
-6. Open PRs only via `safe-pr` (never unchecked push to `main`).
-7. Summarize: changes, verification, scans, docs, open questions.
+6. Commit via `commit` skill (Conventional Commits; no AI footers).
+7. Open PRs only via `safe-pr` (never unchecked push to `main`).
+8. Summarize: changes, verification, scans, docs, open questions.
 
 **Hooks:** block secret file writes and dangerous Bash (pipe-to-shell, force-push, `--no-verify`, direct push to main). Treat hook failures as hard stops.
 
