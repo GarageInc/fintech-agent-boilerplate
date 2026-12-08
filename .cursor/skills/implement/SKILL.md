@@ -23,11 +23,13 @@ description: Surgical implementation loop with explicit success criteria, scoped
 
 - [ ] Success criteria met with evidence (commands run, results)
 - [ ] Tests added/updated when logic changed
+- [ ] Fintech invariants in `AGENTS.md` not violated
 - [ ] No secrets introduced; `.env` examples updated with placeholders only if needed
 - [ ] Owning `README.md` / `docs/` updated when behavior changed (Pit-style: part of the task)
-- [ ] Unfinished work recorded in the owning backlog; no new central progress log
+- [ ] Unfinished work recorded in `docs/backlog.md`; no new central progress log
+- [ ] For merge-ready claims, run `ship-check`
 - [ ] Report: changes, verification, docs touched, blockers
 
 ## Parallelism
 
-Use explore/subagents for search and reading. Keep implementation and final verification in the main thread.
+Use `multi-agent` / explore subagents for search and reading. Keep implementation and final verification in the main thread.

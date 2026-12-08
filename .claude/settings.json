@@ -10,7 +10,7 @@
       "Bash(git diff*)",
       "Bash(git log*)",
       "Bash(git branch*)",
-      "Bash(./scripts/secret-scan.sh*)"
+      "Bash(./scripts/*)"
     ],
     "deny": [
       "Bash(curl * | bash*)",
@@ -18,6 +18,20 @@
       "Bash(rm -rf /*)",
       "Bash(git push --force*)",
       "Bash(git push -f*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/block-secret-writes.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

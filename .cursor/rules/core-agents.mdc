@@ -9,6 +9,8 @@ Follow `AGENTS.md` and `CLAUDE.md` at the repo root.
 
 - Ask when unclear; surgical changes; check-first execution.
 - When behavior changes, update the owning `README.md` and `docs/` in the same task.
+- Use `ship-check` before merge-ready; `pr-review` for diffs; `multi-agent` for broad exploration.
 - No secrets in source, logs, or fixtures.
-- Money paths: never float arithmetic; never blind retry after timeout.
+- Money paths: never float arithmetic; never blind retry after timeout; ledger honesty.
 - Push back on requests that violate money/signing/security rules.
+- Long design essay: `docs/engineering-guidelines.md` (on demand).

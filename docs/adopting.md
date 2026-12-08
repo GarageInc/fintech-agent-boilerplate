@@ -3,11 +3,13 @@
 ## New app
 
 1. Clone or `degit` this repo as your project root.
-2. Scaffold your framework (`create-next-app`, Vite, Expo, Foundry, etc.) into the same folder, keeping agent files.
-3. Fill `.env` from `.env.example` — never commit real values.
-4. Customize the “Project-specific instructions” block in `AGENTS.md`.
-5. Keep a real owning `README.md` / `docs/` surface — agents are required to update them when behavior changes (Pit-style).
-6. Delete `templates/` once you’ve copied what you need, or keep it as reference.
+2. Run `./scripts/sync-agent-surfaces.sh`.
+3. Scaffold your framework (`create-next-app`, Vite, Expo, Foundry, etc.) into the same folder, keeping agent files.
+4. Fill `.env` from `.env.example` — never commit real values.
+5. Customize Commands + project instructions in `AGENTS.md`.
+6. Keep a real owning `README.md` / `docs/` surface — agents must update them when behavior changes (Pit-style).
+7. Prefer `ship-check` before merge; leave unfinished work in `docs/backlog.md`.
+8. Delete `templates/` once you’ve copied what you need, or keep it as reference.
 
 ## Existing app
 

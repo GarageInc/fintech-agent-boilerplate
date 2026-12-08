@@ -1,76 +1,74 @@
 # Fintech Agent Boilerplate
 
-Agent-ready starter for **web / blockchain / financial** apps.
+Agent-ready starter for **web / blockchain / financial** apps under active agent development.
 
-This is not a product clone. It is a portable environment of **rules, settings, and skills** distilled from battle-tested trading and fintech engineering practice, plus curated open skills for design and React performance.
+Portable **rules, settings, skills, hooks, and CI** distilled from battle-tested trading/fintech practice, plus curated open design/React skills. Not a product clone.
 
-Use it as the first commit of a new app, or copy `.claude/`, `.cursor/`, `AGENTS.md`, and `CLAUDE.md` into an existing repo.
+## Quick start
+
+```bash
+npx degit GarageInc/fintech-agent-boilerplate my-app
+cd my-app
+# or: git clone https://github.com/GarageInc/fintech-agent-boilerplate.git my-app
+
+./scripts/sync-agent-surfaces.sh   # keep Claude / Cursor / Codex skill trees aligned
+./scripts/secret-scan.sh
+```
+
+Open in Cursor or Claude Code — `AGENTS.md` + `CLAUDE.md` load automatically. Then scaffold Next.js / Vite / Expo / Foundry into the same folder.
 
 ## What’s included
 
 | Path | Purpose |
 | --- | --- |
-| `AGENTS.md` | Always-on engineering contract for any coding agent |
-| `CLAUDE.md` | Claude / Cursor entrypoint + working style |
-| `.claude/rules/` | Scoped rules: money math, wallets/security, realtime, orders, testing, stack |
-| `.cursor/rules/` | Same rules as Cursor `.mdc` files |
-| `.claude/skills/` + `.cursor/skills/` | Workflow skills (roast, research, test, implement, security, web3) + curated design/React skills |
-| `templates/app-skeleton/` | Suggested `src/` layout for Next.js / React apps |
-| `docs/` | How to adopt, extend, and keep the environment safe |
-| `.env.example` | Placeholder-only env template (no secrets) |
-| `scripts/secret-scan.sh` | Quick scan before publishing |
+| `AGENTS.md` | Lean always-on contract (commands, invariants, DoD, skills) |
+| `CLAUDE.md` | Working style + workflow |
+| `docs/engineering-guidelines.md` | Long-form design guide (on demand) |
+| `.claude/rules/` + `.cursor/rules/` | Path-scoped: money, wallets, orders, realtime, ledger, observability, testing, stack |
+| `.claude/skills/` (+ mirrored) | roast, research, test, implement, ship-check, pr-review, multi-agent, security, web3, design |
+| `.claude/hooks/` | Block writes to `.env` / key material paths |
+| `.github/workflows/secret-scan.yml` | CI gate |
+| `docs/backlog.md` | Unfinished work only |
+| `templates/app-skeleton/` | Suggested `src/` layout |
 
-## Quick start
-
-```bash
-# New repo from this boilerplate
-npx degit GarageInc/fintech-agent-boilerplate my-app
-cd my-app
-
-# Or clone
-git clone https://github.com/GarageInc/fintech-agent-boilerplate.git my-app
-cd my-app
-
-# Open in Cursor / Claude Code — AGENTS.md loads automatically
-```
-
-Then scaffold your app (Next.js, Vite, Expo, Foundry, etc.) under this folder, or keep only the agent files.
-
-**Doc discipline (Pit-style):** when behavior changes, agents must update the owning `README.md` and `docs/` in the same task. Unfinished work goes in a backlog; completed work lives in commits/PRs — not a central progress log.
-
-## Skills (invoke by name or when triggered)
+## Skills
 
 | Skill | Use when |
 | --- | --- |
-| `roasting` | Stress-test a plan, PR, or architecture until weak assumptions die |
-| `research` | Multi-source investigation into markets, protocols, competitors, or tech choices |
-| `testing` | Turn a bug/feature into a failing check, then prove the fix |
-| `implement` | Surgical implementation loop with clear done criteria |
-| `security-review` | Wallet, signing, secrets, auth, and money-path review |
-| `blockchain-finance` | Web3 / DeFi / trading domain patterns |
-| `frontend-design` | Distinctive UI (Apache-2.0, Anthropic) |
-| `vercel-react-best-practices` | React/Next performance (MIT, Vercel) |
-| `web-design-guidelines` | UI/a11y guideline audit (Vercel) |
+| `roasting` | Stress-test a plan or architecture |
+| `research` | Multi-source investigation |
+| `testing` | Test-first / fixtures |
+| `implement` | Build / fix with DoD |
+| `ship-check` | Pre-merge “are we done?” |
+| `pr-review` | Review a PR/diff |
+| `multi-agent` | Parallel explore + single-writer implement |
+| `security-review` | Wallets, secrets, money paths |
+| `blockchain-finance` | Chain / DeFi / trading domain |
+| `frontend-design` | Distinctive UI (Apache-2.0) |
+| `vercel-react-best-practices` | React/Next performance (MIT) |
+| `web-design-guidelines` | UI/a11y audit |
+
+After editing skills under `.claude/skills/`, run `./scripts/sync-agent-surfaces.sh`.
+
+## Doc discipline (Pit-style)
+
+When behavior changes, update the owning `README.md` and `docs/` **in the same task**. Unfinished work → `docs/backlog.md`. Completed work → commits/PRs — no central progress log.
 
 ## Safety
 
-- **No private keys, mnemonics, API tokens, or production credentials** ship in this repo.
-- Run `./scripts/secret-scan.sh` before every public push.
-- Keep real secrets in a password manager / CI secrets — never in git.
-- Third-party skills retain their original licenses (`LICENSE.txt` where present).
+- No private keys, mnemonics, or production credentials in this repo.
+- Hook blocks agent writes to `.env` / `*.pem` / keystore-like paths.
+- CI + `./scripts/secret-scan.sh` before public pushes.
+- Community skills keep their licenses.
 
 ## Stack suggestions (not locked)
 
-Agents should ask before adding dependencies. Common fit for this domain:
+Ask before adding deps. Common fit: TypeScript strict, Next/Vite, TanStack Query, Zod at boundaries, decimal/fixed-point money, viem/Solana behind adapters, one WS per venue, Vitest/Playwright.
 
-- **Web:** TypeScript strict, Next.js or Vite, TanStack Query, Zod at boundaries
-- **Money:** decimal library (`decimal.js` / `big.js` / fixed-point), never raw `number` for balances
-- **Chain:** viem / ethers / `@solana/kit` behind adapters; wallets sign, apps don’t hold keys
-- **Realtime:** one WS connection per venue; vanilla stores for ticks; React only for UI
-- **Tests:** Vitest / Playwright; fixtures for chain/API payloads
+## Design notes
 
-See `AGENTS.md` and `.claude/rules/` for the full contract.
+See [docs/review-and-enhancements.md](docs/review-and-enhancements.md) for the agent-team hardening review.
 
 ## License
 
-MIT for original boilerplate content. Bundled community skills keep their own licenses.
+MIT for original content. Bundled community skills keep their own licenses.

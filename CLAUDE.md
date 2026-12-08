@@ -5,6 +5,8 @@
 Project rules live in `AGENTS.md` and in `.claude/rules/` (mirrored under `.cursor/rules/`).
 This file defines **how you work**. Both are binding.
 
+Long-form design: `docs/engineering-guidelines.md` — read when designing non-trivial modules, not every turn.
+
 ---
 
 ## Behavioral principles
@@ -45,34 +47,33 @@ This file defines **how you work**. Both are binding.
 
 ## Workflow
 
-**Small task (single file, obvious):** do it, run scoped checks, report.
+**Small task (single file, obvious):** do it → scoped checks → update docs if behavior changed → report.
 
 **Non-trivial task (multi-file, money path, signing, new feature):**
 
 1. Read relevant files and the matching rule under `.claude/rules/`.
-2. Short plan: files to touch, success criteria, risks. Wait for approval if it touches money/signing/secrets or adds deps.
-3. Implement in small reviewable steps.
-4. Run the project’s check/test/typecheck commands.
-5. Summarize: changes, verification, open questions.
+2. Short plan: files to touch, success criteria, risks. Wait for approval if it touches money/signing/secrets or adds deps. Use `roasting` when the design is contested.
+3. Implement in small reviewable steps (`implement` skill). Prefer `multi-agent` for broad exploration.
+4. Run project checks; use `ship-check` before claiming merge-ready.
+5. Update owning `README.md` / `docs/`; backlog unfinished work.
+6. Summarize: changes, verification, docs, open questions.
 
-**Use subagents / parallel exploration** for search and docs; keep the main context for implementation.
-
-**Skills:** for roasting a plan use `roasting`; for multi-source investigation use `research`; for test-first work use `testing`; for the implementation loop use `implement`; for wallet/money review use `security-review`; for DeFi/trading domain patterns use `blockchain-finance`.
+**Hooks:** `.claude/settings.json` blocks writing secret-looking paths. Treat hook failures as hard stops.
 
 ---
 
-## Don’ts (common failure modes)
+## Don’ts
 
-- Don’t use JS/TS `number` for money arithmetic (prices, sizes, balances, fees, PnL).
+- Don’t use JS/TS `number` for money arithmetic.
 - Don’t put hot WebSocket ticks in React `useState` / Context.
-- Don’t open a second WebSocket to the same venue when one shared connection exists.
+- Don’t open a duplicate WebSocket to the same venue.
 - Don’t deep-import across feature boundaries — use public `index` APIs.
-- Don’t use `any`, cast external data without parsing, or `@ts-ignore` money/signing paths.
-- Don’t auto-retry order/tx submission after timeout without reconciling status first.
+- Don’t use `any` / unparsed casts / `@ts-ignore` on money/signing paths.
+- Don’t auto-retry order/tx submission after timeout without reconciling status.
 - Don’t mark tasks done without running checks.
 - Don’t commit secrets, private keys, mnemonics, or real `.env` files.
-- Don’t invent new summary/progress README files for the sake of process theater.
-- **Do** update the owning `README.md` and `docs/` whenever behavior changes — that is part of “done,” same discipline as the Pit apps.
+- Don’t invent progress-log README files.
+- **Do** update owning `README.md` / `docs/` on behavior changes (Pit-style).
 
 ## Communication
 
