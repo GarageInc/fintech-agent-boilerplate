@@ -36,6 +36,8 @@ cd my-app
 
 Then scaffold your app (Next.js, Vite, Expo, Foundry, etc.) under this folder, or keep only the agent files.
 
+**Doc discipline (Pit-style):** when behavior changes, agents must update the owning `README.md` and `docs/` in the same task. Unfinished work goes in a backlog; completed work lives in commits/PRs — not a central progress log.
+
 ## Skills (invoke by name or when triggered)
 
 | Skill | Use when |

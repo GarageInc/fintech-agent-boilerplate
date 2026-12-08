@@ -24,8 +24,9 @@ description: Surgical implementation loop with explicit success criteria, scoped
 - [ ] Success criteria met with evidence (commands run, results)
 - [ ] Tests added/updated when logic changed
 - [ ] No secrets introduced; `.env` examples updated with placeholders only if needed
-- [ ] Docs/backlog updated only if behavior or unfinished work requires it
-- [ ] Report: changes, verification, blockers
+- [ ] Owning `README.md` / `docs/` updated when behavior changed (Pit-style: part of the task)
+- [ ] Unfinished work recorded in the owning backlog; no new central progress log
+- [ ] Report: changes, verification, docs touched, blockers
 
 ## Parallelism
 

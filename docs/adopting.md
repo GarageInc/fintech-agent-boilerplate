@@ -6,7 +6,8 @@
 2. Scaffold your framework (`create-next-app`, Vite, Expo, Foundry, etc.) into the same folder, keeping agent files.
 3. Fill `.env` from `.env.example` — never commit real values.
 4. Customize the “Project-specific instructions” block in `AGENTS.md`.
-5. Delete `templates/` once you’ve copied what you need, or keep it as reference.
+5. Keep a real owning `README.md` / `docs/` surface — agents are required to update them when behavior changes (Pit-style).
+6. Delete `templates/` once you’ve copied what you need, or keep it as reference.
 
 ## Existing app
 

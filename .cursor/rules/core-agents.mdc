@@ -8,6 +8,7 @@ alwaysApply: true
 Follow `AGENTS.md` and `CLAUDE.md` at the repo root.
 
 - Ask when unclear; surgical changes; check-first execution.
+- When behavior changes, update the owning `README.md` and `docs/` in the same task.
 - No secrets in source, logs, or fixtures.
 - Money paths: never float arithmetic; never blind retry after timeout.
 - Push back on requests that violate money/signing/security rules.

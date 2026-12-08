@@ -71,10 +71,11 @@ This file defines **how you work**. Both are binding.
 - Don’t auto-retry order/tx submission after timeout without reconciling status first.
 - Don’t mark tasks done without running checks.
 - Don’t commit secrets, private keys, mnemonics, or real `.env` files.
-- Don’t write summary/README files unless asked (except updating docs required by the task).
+- Don’t invent new summary/progress README files for the sake of process theater.
+- **Do** update the owning `README.md` and `docs/` whenever behavior changes — that is part of “done,” same discipline as the Pit apps.
 
 ## Communication
 
 - Terse, technical. Code and diffs over prose.
 - When uncertain, name the specific unknown.
-- End with: what changed, how verified, what’s left / needs decision.
+- End with: what changed, how verified, docs updated, what’s left / needs decision.

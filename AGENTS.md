@@ -13,7 +13,8 @@ Customize this block per app. Defaults for a new repo:
 
 - Check the worktree before editing. Preserve unrelated changes.
 - Run checks from the project that owns the change.
-- Update docs when behavior changes. Record unfinished work in a backlog, not a central progress log.
+- **Update affected reference docs when behavior changes** — the owning `README.md`, `docs/` pages, and any area guide the change touches. Updating those docs is part of the task, not a follow-up.
+- Record unfinished work in the owning project backlog. Use commit messages and PR descriptions for completed work; release and deployment records establish what shipped. Do not maintain a central progress log.
 - Prefer PRs into `main`/`master`. Never force-push shared branches without an explicit ask.
 - Never add `Co-Authored-By` or “Generated with …” footers unless the user asks.
 - Keep secrets out of source, logs, docs, fixtures, and telemetry.
