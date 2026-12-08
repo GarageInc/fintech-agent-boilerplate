@@ -26,9 +26,12 @@ Open in Cursor or Claude Code — `AGENTS.md` + `CLAUDE.md` load automatically. 
 | `docs/engineering-guidelines.md` | Long-form design guide (on demand) |
 | `.claude/rules/` + `.cursor/rules/` | Path-scoped: money, wallets, orders, realtime, ledger, observability, testing, stack |
 | `.claude/skills/` (+ mirrored) | roast, research, test, implement, ship-check, pr-review, multi-agent, security, web3, design |
-| `.claude/hooks/` | Block writes to `.env` / key material paths |
-| `.github/workflows/secret-scan.yml` | CI gate |
+| `.claude/hooks/` | Block secret writes + dangerous Bash (pipe-to-shell, force-push, push to main) |
+| `.github/workflows/pr-gates.yml` | CI: secret-scan + unsafe-pattern-scan |
+| `.github/CODEOWNERS` + PR template | Human review for control plane; checklist PRs |
+| `.githooks/pre-push` | Optional local pre-push gate |
 | `docs/backlog.md` | Unfinished work only |
+| `docs/safe-shipping.md` | Branch protection + agent PR path |
 | `templates/app-skeleton/` | Suggested `src/` layout |
 
 ## Skills
@@ -40,6 +43,8 @@ Open in Cursor or Claude Code — `AGENTS.md` + `CLAUDE.md` load automatically. 
 | `testing` | Test-first / fixtures |
 | `implement` | Build / fix with DoD |
 | `ship-check` | Pre-merge “are we done?” |
+| `unsafe-code-scan` | Malware / unsafe patterns / supply chain |
+| `safe-pr` | Scans + review before opening a PR |
 | `pr-review` | Review a PR/diff |
 | `multi-agent` | Parallel explore + single-writer implement |
 | `security-review` | Wallets, secrets, money paths |
@@ -57,8 +62,10 @@ When behavior changes, update the owning `README.md` and `docs/` **in the same t
 ## Safety
 
 - No private keys, mnemonics, or production credentials in this repo.
-- Hook blocks agent writes to `.env` / `*.pem` / keystore-like paths.
-- CI + `./scripts/secret-scan.sh` before public pushes.
+- Hooks block secret file writes and dangerous Bash (remote pipe-to-shell, `--no-verify`, force-push, direct push to `main`).
+- CI `pr-gates`: `secret-scan` + `unsafe-pattern-scan`.
+- Agents open PRs via `safe-pr` after `ship-check` + `unsafe-code-scan` + `pr-review`.
+- Enable GitHub branch protection (see `docs/safe-shipping.md`) — rules alone cannot stop a human merge bypass.
 - Community skills keep their licenses.
 
 ## Stack suggestions (not locked)

@@ -21,9 +21,18 @@ Snapshot of the hardening pass for continuous agent development.
 3. **Hooks / CI** = must-never-fail (secret writes, secret scan).
 4. **Docs** = what behavior is, updated in the same PR.
 
+## Safe shipping layer (added)
+
+- Rules: `safe-code`, `safe-tests`, `safe-shipping`
+- Skills: `unsafe-code-scan`, `safe-pr`
+- Hooks: dangerous Bash deny (pipe-to-shell, force-push, `--no-verify`, push to main)
+- CI: `pr-gates.yml`; CODEOWNERS; PR template; optional `.githooks/pre-push`
+- Human must still enable branch protection — see `docs/safe-shipping.md`
+
 ## Suggested next upgrades (optional)
 
 - Add project `Stop` prompt-hook once you have real `bun run check` (require green before stop).
 - Add gitleaks or trufflehog beside `secret-scan.sh` in CI.
 - Add OpenAPI/contract test skill when you have a backend.
 - Add Foundry/Hardhat rule pack if the app owns Solidity.
+- Consider attach-guard / depcurfew for install-time malware blocking.

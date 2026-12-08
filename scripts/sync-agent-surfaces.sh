@@ -26,6 +26,9 @@ globs = {
   'web-stack': '**/*.{ts,tsx,js,jsx}',
   'ledger-audit': '**/*{ledger,account,balance,journal,settlement,payment,transfer}*',
   'observability': '**/*{telemetry,analytics,sentry,logger,log,tracking}*',
+  'safe-code': '**/*.{ts,tsx,js,jsx,mjs,cjs,py,sh,yml,yaml}',
+  'safe-tests': '**/*.{test,spec}.{ts,tsx,js,jsx}',
+  'safe-shipping': '**/.github/**/*',
 }
 descs = {
   'money-math': 'Decimal/money arithmetic rules for financial apps',
@@ -36,6 +39,9 @@ descs = {
   'web-stack': 'Suggested TypeScript/React/Next structure',
   'ledger-audit': 'Ledger honesty, audit trails, idempotency',
   'observability': 'Telemetry and PII redaction',
+  'safe-code': 'Anti-malware and supply-chain safe coding rules',
+  'safe-tests': 'Honest tests without secrets or greenwash',
+  'safe-shipping': 'No unchecked PRs; branch and CI discipline',
 }
 rules = root / '.claude' / 'rules'
 out = root / '.cursor' / 'rules'

@@ -1,0 +1,42 @@
+name: pr-gates
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secret scan
+        run: bash ./scripts/secret-scan.sh
+
+  unsafe-pattern-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unsafe pattern scan
+        run: bash ./scripts/unsafe-pattern-scan.sh
+
+  agent-control-plane:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Flag agent/CI control-plane changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          changed="$(git diff --name-only "$BASE...$HEAD" || true)"
+          echo "$changed"
+          if echo "$changed" | grep -Eq '(^\.claude/settings\.json|^\.claude/hooks/|^\.github/workflows/|^\.github/CODEOWNERS|^\.githooks/|^scripts/(secret-scan|unsafe-pattern-scan|pre-push-check)\.sh)'; then
+            echo "::notice::Control-plane files changed — human security review required (CODEOWNERS)."
+            # Soft signal: does not fail the job; branch protection + CODEOWNERS enforce review.
+          fi
+          echo "ok"

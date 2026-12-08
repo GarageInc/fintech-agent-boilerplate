@@ -11,6 +11,8 @@ Canonical copy: `.claude/skills/`. Mirrors: `.cursor/skills/`, `.agents/skills/`
 | `testing` | TDD, failing test, regression, fixtures |
 | `implement` | implement, build, ship, fix |
 | `ship-check` | merge-ready, ship-check, pre-merge, DoD |
+| `unsafe-code-scan` | malware scan, unsafe code, supply chain |
+| `safe-pr` | safe PR, guarded merge, open PR after checks |
 | `pr-review` | review PR, code review, review diff |
 | `multi-agent` | multi-agent, parallel agents, swarm |
 | `security-review` | security review, threat model, audit wallets |

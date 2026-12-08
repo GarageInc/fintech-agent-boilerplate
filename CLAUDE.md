@@ -54,11 +54,12 @@ Long-form design: `docs/engineering-guidelines.md` — read when designing non-t
 1. Read relevant files and the matching rule under `.claude/rules/`.
 2. Short plan: files to touch, success criteria, risks. Wait for approval if it touches money/signing/secrets or adds deps. Use `roasting` when the design is contested.
 3. Implement in small reviewable steps (`implement` skill). Prefer `multi-agent` for broad exploration.
-4. Run project checks; use `ship-check` before claiming merge-ready.
+4. Run project checks; use `ship-check` + `unsafe-code-scan` before claiming merge-ready.
 5. Update owning `README.md` / `docs/`; backlog unfinished work.
-6. Summarize: changes, verification, docs, open questions.
+6. Open PRs only via `safe-pr` (never unchecked push to `main`).
+7. Summarize: changes, verification, scans, docs, open questions.
 
-**Hooks:** `.claude/settings.json` blocks writing secret-looking paths. Treat hook failures as hard stops.
+**Hooks:** block secret file writes and dangerous Bash (pipe-to-shell, force-push, `--no-verify`, direct push to main). Treat hook failures as hard stops.
 
 ---
 
@@ -73,6 +74,8 @@ Long-form design: `docs/engineering-guidelines.md` — read when designing non-t
 - Don’t mark tasks done without running checks.
 - Don’t commit secrets, private keys, mnemonics, or real `.env` files.
 - Don’t invent progress-log README files.
+- Don’t ship malicious/unsafe patterns or dishonest tests.
+- Don’t push unchecked PRs or bypass CI/hooks.
 - **Do** update owning `README.md` / `docs/` on behavior changes (Pit-style).
 
 ## Communication

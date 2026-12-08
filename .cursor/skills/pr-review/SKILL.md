@@ -24,10 +24,13 @@ description: Review a pull request or local diff for correctness, fintech safety
 
 - [ ] Success criteria clear and met
 - [ ] No float money / blind retries / secrets in diff
-- [ ] Tests for logic; fixtures sanitized
+- [ ] No malicious patterns (pipe-to-shell, obfuscation, exfil, shady postinstall)
+- [ ] Tests for logic; fixtures sanitized; no mock-only greenwash
 - [ ] Docs/README updated when behavior changed
 - [ ] No unrelated drive-by refactors
+- [ ] No CI/hook bypass (`--no-verify`, deleted gates, force-push)
 - [ ] Rollback / unknown-status behavior considered on money paths
+- [ ] Control-plane files (`.claude/settings.json`, hooks, workflows) get human scrutiny
 
 ## Output
 

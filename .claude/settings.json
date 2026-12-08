@@ -14,10 +14,19 @@
     ],
     "deny": [
       "Bash(curl * | bash*)",
+      "Bash(curl * | sh*)",
       "Bash(wget * | sh*)",
+      "Bash(wget * | bash*)",
       "Bash(rm -rf /*)",
       "Bash(git push --force*)",
-      "Bash(git push -f*)"
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git commit * --no-verify*)",
+      "Bash(git push * --no-verify*)",
+      "Bash(git push origin main*)",
+      "Bash(git push origin master*)",
+      "Bash(git push -u origin main*)",
+      "Bash(git push -u origin master*)"
     ]
   },
   "hooks": {
@@ -28,6 +37,16 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/block-secret-writes.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/block-dangerous-bash.sh\"",
             "timeout": 10
           }
         ]

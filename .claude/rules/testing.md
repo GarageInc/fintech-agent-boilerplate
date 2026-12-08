@@ -16,3 +16,4 @@ paths:
 - Keep fixtures small. Mocks that accept anything prove little.
 - Component/E2E: mock venues/RPCs; never hit mainnet with real funds in CI.
 - Before claiming done: run the project’s unit tests for the touched area; broaden when money/signing paths changed.
+- Also follow `.claude/rules/safe-tests.md` — no greenwash, no secret fixtures, no skipped money/signing coverage without backlog.

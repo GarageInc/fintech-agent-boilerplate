@@ -57,8 +57,11 @@ These are non-negotiable unless the user explicitly overrides after you push bac
 4. **Ticks out of React state** — one WS per venue; hot data in vanilla stores. Details: `.claude/rules/realtime.md`.
 5. **Ledger honesty** — don’t invent balances; prefer append-only corrections; idempotent external side effects. Details: `.claude/rules/ledger-audit.md`.
 6. **PII redaction** — telemetry uses opaque ids; never log signatures, seeds, or exact sensitive amounts. Details: `.claude/rules/observability.md`.
+7. **No malicious / unsafe code** — no pipe-to-shell, obfuscated eval, secret exfil, shady install scripts. Details: `.claude/rules/safe-code.md`.
+8. **Honest tests** — no secret fixtures, no mock-only greenwash, no skipped money/signing coverage without backlog. Details: `.claude/rules/safe-tests.md`.
+9. **No unchecked PRs** — feature branch + scans + review before merge; no direct push to `main`, no `--no-verify`. Details: `.claude/rules/safe-shipping.md`.
 
-Path-scoped copies also live under `.cursor/rules/` for Cursor.
+Path-scoped copies also live under `.cursor/rules/` for Cursor. Hooks block secret file writes and dangerous Bash; CI runs `secret-scan` + `unsafe-pattern-scan`.
 
 ---
 
@@ -71,6 +74,8 @@ Path-scoped copies also live under `.cursor/rules/` for Cursor.
 | `testing` | Test-first / fixtures / regressions |
 | `implement` | Build / fix with DoD |
 | `ship-check` | Pre-merge / “are we done?” gate |
+| `unsafe-code-scan` | Malware / unsafe-pattern / supply-chain scan |
+| `safe-pr` | Branch + scans + review before opening a PR |
 | `pr-review` | Review a PR or diff |
 | `security-review` | Wallets, secrets, money paths |
 | `blockchain-finance` | Chain / DeFi / trading domain |
@@ -87,8 +92,9 @@ Catalog: [docs/skills.md](docs/skills.md). Surfaces: `.claude/skills/`, `.cursor
 
 - [ ] Stated success criteria met with evidence (commands run)
 - [ ] Scoped typecheck/tests (and build when routes/config/imports changed)
-- [ ] Tests added/updated for logic — especially money, orders, adapters
-- [ ] Fintech invariants above not violated
+- [ ] Tests added/updated for logic — especially money, orders, adapters — and are honest (`safe-tests`)
+- [ ] Fintech + safety invariants above not violated
+- [ ] `./scripts/secret-scan.sh` and `./scripts/unsafe-pattern-scan.sh` clean when shipping
 - [ ] Owning `README.md` / `docs/` updated if behavior changed
 - [ ] Unfinished work in backlog; no secrets introduced
 - [ ] Diff limited to the task; report: changes, verification, docs, blockers
@@ -99,4 +105,6 @@ Catalog: [docs/skills.md](docs/skills.md). Surfaces: `.claude/skills/`, `.cursor
 
 - Conventional commits when the project uses them (`feat:`, `fix:`, `docs:`).
 - One concern per PR. No drive-by refactors.
-- PR body: what, why, how verified, docs touched, money/signing risk if any.
+- **Use `safe-pr`** to open/update PRs. Do not push unchecked commits to shared branches.
+- PR body: what, why, how verified, risk, docs (see `.github/pull_request_template.md`).
+- Enable branch protection + required checks (`pr-gates`) as in `docs/safe-shipping.md`.
