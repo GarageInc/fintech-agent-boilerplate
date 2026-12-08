@@ -1,0 +1,13 @@
+---
+description: Core agent working rules — always apply
+alwaysApply: true
+---
+
+# Core
+
+Follow `AGENTS.md` and `CLAUDE.md` at the repo root.
+
+- Ask when unclear; surgical changes; check-first execution.
+- No secrets in source, logs, or fixtures.
+- Money paths: never float arithmetic; never blind retry after timeout.
+- Push back on requests that violate money/signing/security rules.
